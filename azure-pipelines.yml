@@ -1,0 +1,15 @@
+#trigger:
+- main  # Trigger on commits to the main branch (adjust as needed)
+
+pool:
+  vmImage: 'ubuntu-latest'  # Using Ubuntu hosted agent. Can use 'windows-latest' or 'macos-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.x'  # Install Python 3.x (you can specify a specific version if needed)
+
+- script: |
+    python --version  # Verify the Python version
+    python hello.py  # Run the hello.py script
+  displayName: 'Run Python Script'
